@@ -1,0 +1,5 @@
+checkpoints/sam2_hiera_large.pt
+exp/
+data/Mural_seg_standardized/
+__pycache__/
+*.pyc

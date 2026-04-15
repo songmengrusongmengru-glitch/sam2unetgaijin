@@ -22,8 +22,8 @@ class DoubleConv(nn.Module):
 
     def forward(self, x):
         return self.double_conv(x)
-    
-    
+
+
 class Up(nn.Module):
     """Upscaling then double conv"""
 
@@ -65,7 +65,7 @@ class Adapter(nn.Module):
         promped = x + prompt
         net = self.block(promped)
         return net
-    
+
 
 class BasicConv2d(nn.Module):
     def __init__(self, in_planes, out_planes, kernel_size, stride=1, padding=0, dilation=1):
@@ -80,7 +80,7 @@ class BasicConv2d(nn.Module):
         x = self.conv(x)
         x = self.bn(x)
         return x
-    
+
 
 class RFB_modified(nn.Module):
     def __init__(self, in_channel, out_channel):
@@ -107,7 +107,7 @@ class RFB_modified(nn.Module):
             BasicConv2d(out_channel, out_channel, kernel_size=(7, 1), padding=(3, 0)),
             BasicConv2d(out_channel, out_channel, 3, padding=7, dilation=7)
         )
-        self.conv_cat = BasicConv2d(4*out_channel, out_channel, 3, padding=1)
+        self.conv_cat = BasicConv2d(4 * out_channel, out_channel, 3, padding=1)
         self.conv_res = BasicConv2d(in_channel, out_channel, 1)
 
     def forward(self, x):
@@ -123,7 +123,7 @@ class RFB_modified(nn.Module):
 
 class SAM2UNet(nn.Module):
     def __init__(self, checkpoint_path=None) -> None:
-        super(SAM2UNet, self).__init__()    
+        super(SAM2UNet, self).__init__()
         model_cfg = "sam2_hiera_l.yaml"
         if checkpoint_path:
             model = build_sam2(model_cfg, checkpoint_path)
@@ -153,10 +153,10 @@ class SAM2UNet(nn.Module):
         self.rfb2 = RFB_modified(288, 64)
         self.rfb3 = RFB_modified(576, 64)
         self.rfb4 = RFB_modified(1152, 64)
-        self.up1 = (Up(128, 64))
-        self.up2 = (Up(128, 64))
-        self.up3 = (Up(128, 64))
-        self.up4 = (Up(128, 64))
+        self.up1 = Up(128, 64)
+        self.up2 = Up(128, 64)
+        self.up3 = Up(128, 64)
+        self.up4 = Up(128, 64)
         self.side1 = nn.Conv2d(64, 1, kernel_size=1)
         self.side2 = nn.Conv2d(64, 1, kernel_size=1)
         self.head = nn.Conv2d(64, 1, kernel_size=1)
